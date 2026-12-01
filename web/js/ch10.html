@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="root"></div>
+    <script>
+        const rootNode = document.querySelector("#root");
+        const usernameInput = document.createElement("input");
+        usernameInput.type = 'text';
+
+        const profileFile = document.createElement("input");
+        profileFile.type = 'file';
+
+        rootNode.appendChild(usernameInput);
+        rootNode.appendChild(profileFile);
+        rootNode.innerHTML += '<input type="file">';
+        rootNode.appendChild(document.createElement("span").appendChild(document.createTextNode("hello")));        const customUploadButton = document.createElement("button");
+        customUploadButton.textContent = "Upload";
+
+
+        let isAppended = false;
+        
+        function handleUploadOnclick(){
+            const inputFile = document.createElement("input");
+            inputFile.type = "file";
+            if(!isAppended){
+                rootNode.appendChild(inputFile);
+                isAppended = true;
+            }
+            
+        
+            inputFile.click();
+            
+        }
+    </script>
+</body>
+</html>

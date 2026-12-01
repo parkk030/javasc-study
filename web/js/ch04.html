@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button {
+            width: 100px;
+            height: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" class="search">
+    <button onclick="handleSearchOnClick()">버튼</button>
+
+    <h1>김준일</h1>
+    <h1>김준이</h1>
+    <h1>김준삼</h1>
+
+    <script>
+        const searchInput = document.querySelector(".search");
+        const h1Elements = document.querySelectorAll("h1");
+
+
+        function handleSearchOnClick() {
+
+
+            h1Elements[0].textContent = "김준일";
+            h1Elements[1].textContent = "김준이";
+            h1Elements[2].textContent = "김준삼";
+
+
+            for (let i = 0; i < h1Elements.length; i++) {
+                if (searchInput.value === h1Elements[i].textContent) {
+
+                    h1Elements[i].textContent = h1Elements[i].textContent + "(+--)";
+                }
+                //else {h1Elements[i].textContent = h1Elements[i].textContent.replace("(+--)","")}
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

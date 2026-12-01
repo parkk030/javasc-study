@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>hello javascript</h1>
+    <h1>hello</h1>
+    <p class="username"></p>
+    <script>
+        const h1Element = document.getElementsByTagName("h1");
+        console.log(h1Element[0]);
+        h1Element[0].innerText = 'hello javva';
+        const h1Element2 = document.querySelectorAll("h1");
+         console.log(h1Element2);
+         const usernameElement = document.querySelectorAll(".username");
+         const usernameElement2 = document.querySelector(".username");
+         usernameElement2.innerText = 'test123';
+    </script>
+</body>
+
+</html>

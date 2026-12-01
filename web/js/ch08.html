@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="handleOnclick()">1</button>
+    <button class="bt2">2</button>
+    <button onclick="handleonclick2()">3</button>
+    <button class="bt4">4</button>
+    <button onclick="handleOnclick3(this, event); alert('3번호출')">5</button>
+    onclick = (this,event) => {
+        alert('3번호출');
+        handleOnclick3(this,event);
+    }
+
+    <script>
+        function handleOnclick(){
+            alert("1번 클릭");
+        }
+
+        const num2Button = document.querySelector(".bt2");
+        num2Button.onclick = () => {
+            alert("2번클릭");
+        }
+
+        function handleonclick2(){
+            alert("123");
+        }
+
+        const but4 = document.querySelector(".bt4");
+        but4.onclick = () => {
+            alert("삑");
+        }
+
+        function handleOnclick3(t,e){
+            console.log(t);
+            console.log(e.target);
+        }
+
+
+
+    </script>
+</body>
+</html>

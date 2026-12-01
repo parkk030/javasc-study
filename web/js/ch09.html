@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button name="num1" onclick="handleOnclick(event);">1</button>
+    <button name="num2" onclick="handleOnclick(event);">2</button>
+    <input type="text" name="in1" onkeyup="handleOnkeyup(event);">
+    <input type="text" name="in2" onkeyup="handleOnkeyup(event);">
+    <input type="text" class="username" onkeyup="usernameInput(event);">
+    <img src="./img1.jpg" alt="img" class="img11" onclick = "changeImg();">
+
+    <script>
+        function handleOnclick(e) {
+            console.log(e.target);
+            console.log(e.target.name);
+        }
+
+        function handleOnkeyup(e){
+            console.log(e.target);
+            console.log(e.target.name);
+            console.log(e.target.value);
+            console.log("실행");
+            
+        }
+
+        const usernameInput = (e) => {
+            console.log("실행");
+        }
+
+        function changeImg(){
+            const img = document.querySelector(".img11")
+
+            if(img.src.includes("img1.jpg")){
+                img.src = "img2.jpg"
+            }
+            else if(img.src.includes("img2.jpg"))
+            {
+                img.src = "img1.jpg"
+            }
+        }
+
+        
+
+        /*document.querySelector("img11").onclick = (e) => {
+             if(e.target.src==="./img1.jpg"){
+                e.target.src = "./img2.jpg"
+            }
+            else if(e.target.src==="./img2.jpg"){
+                e.target.src = "./img1.jpg"
+            }
+        }*/
+               
+
+    </script>
+</body>
+</html>
