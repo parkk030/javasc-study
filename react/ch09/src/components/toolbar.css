@@ -1,0 +1,94 @@
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid #dbdbdb;
+    border-radius: 4px;
+    padding: 8px 10px;
+    background-color: #fafbfc;
+
+    & button {
+        box-sizing: border-box;
+        border: 1px solid #dbdbdb;
+        border-radius: 4px;
+        padding: 0 16px;
+        height: 32px;
+        color: #ffffff;
+        cursor: pointer;
+
+        &:hover {
+            filter: brightness(0.95);
+        }
+
+        &:active {
+            filter: brightness(0.85);
+        }
+
+        &:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            filter: none;
+        }
+    }
+
+    &>.crud-button {
+        display: flex;
+        gap: 5px;
+
+        &>.btn-register {
+            background-color: #0385ff;
+        }
+
+        &>.btn-modify {
+            background-color: #ff9603;
+        }
+
+        &>.btn-delete {
+            background-color: #ff1403;
+        }
+
+        &>.divider {
+            margin: 0 5px;
+            width: 1px;
+            background-color: #dbdbdb;
+        }
+
+        &>.btn-confirm {
+            background-color: #2f5597;
+        }
+
+        &>.btn-cancel {
+            background-color: #8a8f98;
+        }
+
+        &>.mode-label {
+            align-self: center;
+            margin-left: 8px;
+            font-weight: bold;
+            color: #2f5597;
+        }
+
+    }
+
+    &>.search-box {
+        display: flex;
+        gap: 5px;
+
+        &>input {
+            box-sizing: border-box;
+            outline: none;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            padding: 0 10px;
+            width: 220px;
+            height: 32px;
+        }
+
+        &>button {
+            background-color: #2f5597;
+        }
+    }
+
+
+}

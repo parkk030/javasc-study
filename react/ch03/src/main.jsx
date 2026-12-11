@@ -1,11 +1,12 @@
-import { StrictMode } from 'react'
+
 import { createRoot } from 'react-dom/client'
 
 
 function App() {
   return <div>
     <Header n="10" n2="20" />
-    <Main nums={[10, 20]}></Main>
+    <Main nums={[10, 20]} names={["123","12343"]}></Main>
+    <footer phone={"010-123-123"} url={"http://www.naver.com"}></footer>
     <ParentBox childBox={<childBox></childBox>}></ParentBox>
   </div>
 }
@@ -22,13 +23,19 @@ function Main() {
   </main>
 }
 
-function footer(props) {
+function Footer({phone, url}) {
   const student = {
     name: "김준일",
     age: 33,
     address: "부산진구",
 
   }
+  //구조분해
+  //const name = student.name;
+  //const age = student.age;
+  //const address = student.address;
+  const { name, address, age } = student;
+  
 
   function ParentBox({ childBox }) {
     return <div>
@@ -55,4 +62,8 @@ function footer(props) {
 
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(App())//render에 jsx
+
+/*
+
+*/ 
