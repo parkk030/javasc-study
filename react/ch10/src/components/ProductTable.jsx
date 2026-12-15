@@ -1,48 +1,95 @@
+function ProductForm({ form, setForm, disabled }) {
+    const CATEGORIES = [
+        {
+            id: 1,
+            name: "전자기기",
+        },
+        {
+            id: 2,
+            name: "사무용품",
+        },
+        {
+            id: 3,
+            name: "식품",
+        },
+        {
+            id: 4,
+            name: "생활용품",
+        },
+    ];
 
+    const handleFormOnChange = (e) => {
 
+        const { name, value } = e.target;
 
+        if (["code"].includes(name) && value.length > 1 && value.startsWith("P-")) {
+            setForm(prev => ({
+                ...prev,
+                [name]: value,
+            }));
+            return;
+        }
 
+        if (["name", "regDate"].includes(name)) {
+            setForm(prev => ({
+                ...prev,
+                [name]: value,
+            }));
+            return;
+        }
 
-function ProductTable({products,totalCount}){
+        if (["category"].includes(name)) {
+            setForm(prev => ({
+                ...prev,
+                [name]: CATEGORIES.find(c => c.id === parseInt(value)).name,
+            }));
+            return;
+        }
 
-    const totalAmount = products.reduce((acc, cur) => acc + (cur.price * cur.stock), 0)
-    return <main>
-                <div>
-                    <div>조회 : {products.length }건 / 전체 {totalCount}건</div>
-                    <div>재고 금액 합계: {totalAmount}원</div>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>
-                                <input type="checkbox" />
-                            </th>
-                            <th>상품코드</th>
-                            <th>상품명</th>
-                            <th>분류</th>
-                            <th>단가(원)</th>
-                            <th>재고 수량</th>
-                            <th>등록일</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {
-                           products.map(p => (
-                                    <tr key={p.id}>
-                                        <td>
-                                            <input type="checkbox" />
-                                        </td>
-                                        <td>{p.code}</td>
-                                        <td>{p.name}</td>
-                                        <td>{p.category}</td>
-                                        <td>{p.price}</td>
-                                        <td>{p.stock}</td>
-                                        <td>{p.regDate}</td>
-                                    </tr>
-                                ))}
-                    </tbody>
-                </table>
-            </main>
+        if (["price", "stock"].includes(name)) {
+            setForm(prev => ({
+                ...prev,
+                [name]: parseInt(value),
+            }));
+            return;
+        }
+    }
+
+    return <section>
+        <div>
+            <div>
+                <label htmlFor="">상품코드</label>
+                <input type="text" placeholder="P-000" name="code" value={form.code} onChange={handleFormOnChange} disabled={disabled} />
+            </div>
+            <div>
+                <label htmlFor="">상품명</label>
+                <input type="text" name="name" value={form.name} onChange={handleFormOnChange} disabled={disabled} />
+            </div>
+            <div>
+                <label htmlFor="">분류</label>
+                <select name="category" value={CATEGORIES.find(c => c.name === form.category)?.id ?? ""} onChange={handleFormOnChange} disabled={disabled}>
+                    <option disabled={true} value="">선택하세요.</option>
+                    {
+                        CATEGORIES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)
+                    }
+                </select>
+            </div>
+        </div>
+        <div>
+            <div>
+                <label htmlFor="">단가(원)</label>
+                <input type="number" name="price" value={form.price} onChange={handleFormOnChange} disabled={disabled} min={0} step={100} />
+            </div>
+            <div>
+                <label htmlFor="">재고 수량</label>
+                <input type="number" name="stock" value={form.stock} onChange={handleFormOnChange} disabled={disabled} min={0} />
+            </div>
+            <div>
+                <label htmlFor="">등록일</label>
+                <input type="date" name="regDate" value={form.regDate} onChange={handleFormOnChange} disabled={disabled} />
+            </div>
+        </div>
+    </section>
 }
 
-export default ProductTable;
+export default ProductForm;
